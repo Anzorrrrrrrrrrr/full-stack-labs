@@ -8,7 +8,7 @@
   3. Локальна копія JSON у папці data/ (щоб програма працювала офлайн)
 
 Приклади запуску:
-  python chnu_schedule.py                       # корпус 8, група 101-А
+  python chnu_schedule.py                       # корпус 8, група 444ск
   python chnu_schedule.py --building 1 --group 305
   python chnu_schedule.py --offline             # лише локальні дані
 """
@@ -143,7 +143,7 @@ def group_rooms(data, group, top=5):
 def main():
     p = argparse.ArgumentParser(description="Аналіз розкладу ЧНУ")
     p.add_argument("--building", default="8", help="номер корпусу (за замовчуванням 8)")
-    p.add_argument("--group", default="101-А", help="назва вашої групи")
+    p.add_argument("--group", default="444ск", help="назва вашої групи")
     p.add_argument("--semester", type=int, help="id семестру")
     p.add_argument("--offline", action="store_true", help="лише локальні дані")
     args = p.parse_args()
