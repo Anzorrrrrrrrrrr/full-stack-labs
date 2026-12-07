@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero p-5 mb-4 rounded-3">
+  <h1 class="display-5">Карпатський Вітер</h1>
+  <p class="lead">Етно-рок гурт з Карпат: трембіти, гітари та пісні про дім.</p>
+</div>
+<h2 class="mb-3">Дискографія</h2>
+<div class="row g-3">
+  {% for a in albums %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      {% if a.cover_url %}<img src="{{ a.cover_url }}" class="card-img-top" alt="{{ a.title }}">{% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ a.title }} <small class="text-muted">({{ a.year }})</small></h5>
+        <p class="card-text">{{ a.description }}</p>
+        <a href="{{ url_for('album', album_id=a.id) }}" class="btn btn-outline-dark btn-sm">Детальніше</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>Альбомів поки немає.</p>
+  {% endfor %}
+</div>
+{% endblock %}

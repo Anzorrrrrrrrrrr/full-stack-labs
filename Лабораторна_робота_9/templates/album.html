@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ album.title }}{% endblock %}
+{% block content %}
+<div class="row">
+  {% if album.cover_url %}
+  <div class="col-md-4"><img src="{{ album.cover_url }}" class="img-fluid rounded" alt="{{ album.title }}"></div>
+  {% endif %}
+  <div class="col">
+    <h1>{{ album.title }} <small class="text-muted">{{ album.year }}</small></h1>
+    <p>{{ album.description }}</p>
+    <h4>Трек-лист</h4>
+    <ol>
+      {% for t in (album.tracks or '').splitlines() if t.strip() %}<li>{{ t }}</li>{% endfor %}
+    </ol>
+    {% if session.user %}
+      <a class="btn btn-primary" href="{{ url_for('album_edit', album_id=album.id) }}">Редагувати</a>
+      <form method="post" action="{{ url_for('album_delete', album_id=album.id) }}" class="d-inline"
+            onsubmit="return confirm('Видалити альбом?');">
+        <button class="btn btn-danger">Видалити</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

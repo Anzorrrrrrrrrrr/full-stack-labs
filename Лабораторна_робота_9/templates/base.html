@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Карпатський Вітер{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">🎸 Карпатський Вітер</a>
+    <div class="navbar-nav me-auto">
+      <a class="nav-link" href="{{ url_for('index') }}">Головна</a>
+      <a class="nav-link" href="{{ url_for('about') }}">Про проект</a>
+      <a class="nav-link" href="{{ url_for('history') }}">Історія гурту</a>
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Альбоми</a>
+        <ul class="dropdown-menu">
+          {% for a in nav_albums %}
+          <li><a class="dropdown-item" href="{{ url_for('album', album_id=a.id) }}">{{ a.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="navbar-nav">
+      {% if session.user %}
+        <a class="nav-link" href="{{ url_for('album_create') }}">+ Альбом</a>
+        <span class="navbar-text mx-2">{{ session.user }}</span>
+        <a class="nav-link" href="{{ url_for('logout') }}">Вийти</a>
+      {% else %}
+        <a class="nav-link" href="{{ url_for('login') }}">Увійти</a>
+        <a class="nav-link" href="{{ url_for('register') }}">Реєстрація</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<main class="container my-4">
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="text-center text-muted py-3">© Карпатський Вітер — навчальний проєкт</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

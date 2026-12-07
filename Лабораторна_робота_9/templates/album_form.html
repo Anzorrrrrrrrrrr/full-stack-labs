@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагування' if album else 'Новий альбом' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Редагування альбому' if album else 'Новий альбом' }}</h1>
+<form method="post" class="col-md-8">
+  <div class="mb-3"><label class="form-label">Назва</label>
+    <input class="form-control" name="title" required value="{{ album.title if album else '' }}"></div>
+  <div class="mb-3"><label class="form-label">Рік</label>
+    <input class="form-control" name="year" type="number" required value="{{ album.year if album else '' }}"></div>
+  <div class="mb-3"><label class="form-label">URL обкладинки</label>
+    <input class="form-control" name="cover_url" value="{{ album.cover_url or '' if album else '' }}"></div>
+  <div class="mb-3"><label class="form-label">Опис</label>
+    <textarea class="form-control" name="description" rows="3">{{ album.description if album else '' }}</textarea></div>
+  <div class="mb-3"><label class="form-label">Треки (кожен з нового рядка)</label>
+    <textarea class="form-control" name="tracks" rows="6">{{ album.tracks if album else '' }}</textarea></div>
+  <button class="btn btn-success">Зберегти</button>
+</form>
+{% endblock %}

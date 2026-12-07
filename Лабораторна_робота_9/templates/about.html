@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Про проект{% endblock %}
+{% block content %}
+<h1>Про проект</h1>
+<p>Цей сайт створено в межах лабораторної роботи з курсу «Основи Full-Stack розробки
+інтелектуальних додатків на мові Python».</p>
+<ul>
+  <li>Back-end: Python, Flask, SQLite.</li>
+  <li>Front-end: шаблони Jinja2, Bootstrap 5.</li>
+  <li>Авторизація: сесії Flask, паролі зберігаються у вигляді хешів (werkzeug).</li>
+  <li>Авторизовані користувачі можуть додавати, редагувати та видаляти сторінки альбомів.</li>
+  <li>Розгортання: Heroku (Procfile + gunicorn).</li>
+</ul>
+{% endblock %}

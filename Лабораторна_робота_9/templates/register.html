@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація{% endblock %}
+{% block content %}
+<h1>Реєстрація</h1>
+<form method="post" class="col-md-4">
+  <div class="mb-3"><input class="form-control" name="username" placeholder="Логін" required></div>
+  <div class="mb-3"><input class="form-control" name="password" type="password" placeholder="Пароль" required></div>
+  <button class="btn btn-dark">Зареєструватися</button>
+</form>
+{% endblock %}
