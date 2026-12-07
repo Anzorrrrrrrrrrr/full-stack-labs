@@ -2,7 +2,7 @@
 
 Самостійна робота, **варіант 4 — Clickbait Detection**.
 
-- Датасет: `clickbait_data.csv` (32 000 заголовків, 50/50). Це той самий набір, що й на Kaggle
+- Датасет: `clickbait_data.csv` (створюється автоматично при першому запуску `train_model.py`; 32 000 заголовків, 50/50). Це той самий набір, що й на Kaggle
   (amananandrai/clickbait-dataset); першоджерело — Chakraborty et al., *Stop Clickbait*,
   ASONAM 2016 (репозиторій bhargaviparanjape/clickbait, ліцензія MIT).
 - `train_model.py` — очищення тексту, TF-IDF (1–2-грами), логістична регресія, збереження
@@ -22,7 +22,7 @@ not clickbait       0.97      0.98      0.98
 ## Запуск
 ```bash
 pip install -r requirements.txt
-python train_model.py      # один раз (готові .pkl вже є в папці)
+python train_model.py      # один раз: завантажує датасет (якщо його немає) і створює model.pkl, vectorizer.pkl
 python app.py              # http://127.0.0.1:5000
 ```
 

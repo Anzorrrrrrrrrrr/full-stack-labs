@@ -51,7 +51,11 @@ def load_semester(semester_id=None, offline=False):
                 return data
             except (requests.RequestException, ValueError) as e:
                 print(f"Джерело {src} недоступне: {type(e).__name__}")
-    files = sorted(f for f in os.listdir(os.path.join(BASE, "data")) if f.startswith("full-"))
+    data_dir = os.path.join(BASE, "data")
+    files = sorted(f for f in os.listdir(data_dir) if f.startswith("full-")) \
+        if os.path.isdir(data_dir) else []
+    if not files:
+        raise SystemExit("Немає доступу до джерел і локальної копії в data/")
     name = f"full-{semester_id}.json" if semester_id else files[-1]
     print(f"Використано локальну копію data/{name}")
     with open(os.path.join(BASE, "data", name), encoding="utf-8") as f:

@@ -8,7 +8,7 @@
 | `kmr.py` | 4. `KmrCsv`, `Statistic`, `Plots` → `KmrWork(KmrCsv, Statistic, Plots)` |
 
 Дані КМР: `data/kmr1.csv`, `data/kmr2.csv` (згенеровані приклади у форматі експорту Moodle).
-Результати: `results/` — гістограми `.png` і `compare_kmr1_kmr2.txt`.
+Результати: `results/` — гістограми `.png` (створюються при запуску `kmr.py`) і `compare_kmr1_kmr2.txt`.
 
 ## Запуск
 ```bash

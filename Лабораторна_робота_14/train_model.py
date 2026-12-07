@@ -3,8 +3,11 @@
 Навчання моделі: TF-IDF + логістична регресія. Запускається один раз;
 результат — файли model.pkl та vectorizer.pkl.
 """
+import gzip
+import os
 import pickle
 import re
+import urllib.request
 
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -22,7 +25,26 @@ def clean_text(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+DATA_FILE = "clickbait_data.csv"
+SOURCE = "https://raw.githubusercontent.com/bhargaviparanjape/clickbait/master/dataset/"
+
+
+def download_dataset():
+    """Якщо clickbait_data.csv відсутній — збираємо його з першоджерела
+    (Chakraborty et al., 2016; той самий набір, що й на Kaggle)."""
+    if os.path.exists(DATA_FILE):
+        return
+    print("Завантаження датасету...")
+    rows = []
+    for name, label in (("clickbait_data.gz", 1), ("non_clickbait_data.gz", 0)):
+        with urllib.request.urlopen(SOURCE + name) as resp:
+            text = gzip.decompress(resp.read()).decode("utf-8")
+        rows += [(line.strip(), label) for line in text.splitlines() if line.strip()]
+    pd.DataFrame(rows, columns=["headline", "clickbait"]).to_csv(DATA_FILE, index=False)
+
+
 def main():
+    download_dataset()
     # 1. Завантаження датасету (колонки як у Kaggle: headline, clickbait)
     df = pd.read_csv("clickbait_data.csv")
     df.columns = ["message", "label"]
